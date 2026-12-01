@@ -1,50 +1,50 @@
 {
   "schema": 1,
-  "version": "20261129T193514Z",
+  "version": "20261201T002518Z",
   "queryVersion": "2026-11-18.w2",
   "source": {
     "name": "ClinicalTrials.gov API v2",
     "api": "https://clinicaltrials.gov/api/v2",
     "apiVersion": "2.0.5",
-    "dataTimestamp": "2026-11-27T10:00:05"
+    "dataTimestamp": "2026-11-30T10:00:04"
   },
-  "startedAt": "2026-11-29T19:35:14.816Z",
-  "refreshedAt": "2026-11-29T19:35:16.243Z",
+  "startedAt": "2026-12-01T00:25:18.970Z",
+  "refreshedAt": "2026-12-01T00:25:21.634Z",
   "staleAfterHours": 48,
   "pools": {
     "continence": {
       "file": "pools/continence.json",
-      "studies": 134,
-      "sites": 486,
+      "studies": 133,
+      "sites": 485,
       "queries": [
         {
           "id": "continence",
-          "totalCount": 143,
-          "retrieved": 143
+          "totalCount": 142,
+          "retrieved": 142
         }
       ]
     },
     "urogyn": {
       "file": "pools/urogyn.json",
-      "studies": 44,
-      "sites": 94,
+      "studies": 43,
+      "sites": 92,
       "queries": [
         {
           "id": "urogyn",
-          "totalCount": 53,
-          "retrieved": 53
+          "totalCount": 52,
+          "retrieved": 52
         }
       ]
     },
     "stricture": {
       "file": "pools/stricture.json",
-      "studies": 15,
-      "sites": 85,
+      "studies": 14,
+      "sites": 82,
       "queries": [
         {
           "id": "stricture",
-          "totalCount": 17,
-          "retrieved": 17
+          "totalCount": 15,
+          "retrieved": 15
         }
       ]
     },
@@ -55,20 +55,20 @@
       "queries": [
         {
           "id": "pain",
-          "totalCount": 49,
-          "retrieved": 49
+          "totalCount": 48,
+          "retrieved": 48
         }
       ]
     },
     "bph": {
       "file": "pools/bph.json",
-      "studies": 71,
-      "sites": 296,
+      "studies": 70,
+      "sites": 295,
       "queries": [
         {
           "id": "bph",
-          "totalCount": 172,
-          "retrieved": 172
+          "totalCount": 170,
+          "retrieved": 170
         }
       ]
     },
@@ -79,20 +79,20 @@
       "queries": [
         {
           "id": "upper",
-          "totalCount": 163,
-          "retrieved": 163
+          "totalCount": 162,
+          "retrieved": 162
         }
       ]
     },
     "sexual": {
       "file": "pools/sexual.json",
-      "studies": 65,
-      "sites": 124,
+      "studies": 64,
+      "sites": 123,
       "queries": [
         {
           "id": "sexual",
-          "totalCount": 92,
-          "retrieved": 92
+          "totalCount": 90,
+          "retrieved": 90
         }
       ]
     },
@@ -110,8 +110,8 @@
     }
   },
   "totals": {
-    "studies": 358,
-    "sites": 1058
+    "studies": 353,
+    "sites": 1050
   },
   "annotationChecks": [
     {
@@ -294,7 +294,7 @@
     "United States locations only; non-US sites are counted but not listed.",
     "Studies whose overall status is RECRUITING, NOT_YET_RECRUITING, ENROLLING_BY_INVITATION, ACTIVE_NOT_RECRUITING, SUSPENDED; completed, terminated and withdrawn studies are reached by NCT lookup.",
     "Studies with no US location listed are left out (0 this refresh).",
-    "Out of WARWIKI scope and left out: 27 oncology, 16 children only, 137 not urologic, 4 stones and endourology, 2 infertility (judged on title and first two conditions; oncology-primary studies stay in only when the title names a functional or reconstructive topic, and are listed on WHITWIKI's GU Oncology Trial Finder).",
+    "Out of WARWIKI scope and left out: 27 oncology, 15 children only, 135 not urologic, 4 stones and endourology, 2 infertility (judged on title and first two conditions; oncology-primary studies stay in only when the title names a functional or reconstructive topic, and are listed on WHITWIKI's GU Oncology Trial Finder).",
     "Disease-setting tags come from registry wording and are not clinician review."
   ]
 }
