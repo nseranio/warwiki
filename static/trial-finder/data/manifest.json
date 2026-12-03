@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "version": "20261202T093201Z",
+  "version": "20261203T135448Z",
   "queryVersion": "2026-11-18.w2",
   "source": {
     "name": "ClinicalTrials.gov API v2",
     "api": "https://clinicaltrials.gov/api/v2",
     "apiVersion": "2.0.5",
-    "dataTimestamp": "2026-12-01T10:00:04"
+    "dataTimestamp": "2026-12-03T10:00:05"
   },
-  "startedAt": "2026-12-02T09:32:01.093Z",
-  "refreshedAt": "2026-12-02T09:32:02.512Z",
+  "startedAt": "2026-12-03T13:54:48.808Z",
+  "refreshedAt": "2026-12-03T13:54:50.272Z",
   "staleAfterHours": 48,
   "pools": {
     "continence": {
       "file": "pools/continence.json",
       "studies": 133,
-      "sites": 491,
+      "sites": 490,
       "queries": [
         {
           "id": "continence",
@@ -67,8 +67,8 @@
       "queries": [
         {
           "id": "bph",
-          "totalCount": 170,
-          "retrieved": 170
+          "totalCount": 171,
+          "retrieved": 171
         }
       ]
     },
@@ -111,7 +111,7 @@
   },
   "totals": {
     "studies": 353,
-    "sites": 1056
+    "sites": 1055
   },
   "annotationChecks": [
     {
@@ -294,7 +294,7 @@
     "United States locations only; non-US sites are counted but not listed.",
     "Studies whose overall status is RECRUITING, NOT_YET_RECRUITING, ENROLLING_BY_INVITATION, ACTIVE_NOT_RECRUITING, SUSPENDED; completed, terminated and withdrawn studies are reached by NCT lookup.",
     "Studies with no US location listed are left out (0 this refresh).",
-    "Out of WARWIKI scope and left out: 135 not urologic, 15 children only, 27 oncology, 4 stones and endourology, 2 infertility (judged on title and first two conditions; oncology-primary studies stay in only when the title names a functional or reconstructive topic, and are listed on WHITWIKI's GU Oncology Trial Finder).",
+    "Out of WARWIKI scope and left out: 135 not urologic, 28 oncology, 15 children only, 4 stones and endourology, 2 infertility (judged on title and first two conditions; oncology-primary studies stay in only when the title names a functional or reconstructive topic, and are listed on WHITWIKI's GU Oncology Trial Finder).",
     "Disease-setting tags come from registry wording and are not clinician review."
   ]
 }
