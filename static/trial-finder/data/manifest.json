@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "version": "20261208T005032Z",
+  "version": "20261208T223935Z",
   "queryVersion": "2026-11-18.w2",
   "source": {
     "name": "ClinicalTrials.gov API v2",
     "api": "https://clinicaltrials.gov/api/v2",
     "apiVersion": "2.0.5",
-    "dataTimestamp": "2026-12-07T10:00:05"
+    "dataTimestamp": "2026-12-08T10:00:05"
   },
-  "startedAt": "2026-12-08T00:50:32.100Z",
-  "refreshedAt": "2026-12-08T00:50:34.637Z",
+  "startedAt": "2026-12-08T22:39:35.422Z",
+  "refreshedAt": "2026-12-08T22:39:37.305Z",
   "staleAfterHours": 48,
   "pools": {
     "continence": {
       "file": "pools/continence.json",
-      "studies": 133,
-      "sites": 490,
+      "studies": 132,
+      "sites": 470,
       "queries": [
         {
           "id": "continence",
-          "totalCount": 142,
-          "retrieved": 142
+          "totalCount": 141,
+          "retrieved": 141
         }
       ]
     },
@@ -62,13 +62,13 @@
     },
     "bph": {
       "file": "pools/bph.json",
-      "studies": 70,
-      "sites": 297,
+      "studies": 69,
+      "sites": 277,
       "queries": [
         {
           "id": "bph",
-          "totalCount": 171,
-          "retrieved": 171
+          "totalCount": 170,
+          "retrieved": 170
         }
       ]
     },
@@ -110,8 +110,8 @@
     }
   },
   "totals": {
-    "studies": 353,
-    "sites": 1057
+    "studies": 352,
+    "sites": 1037
   },
   "annotationChecks": [
     {
@@ -294,7 +294,7 @@
     "United States locations only; non-US sites are counted but not listed.",
     "Studies whose overall status is RECRUITING, NOT_YET_RECRUITING, ENROLLING_BY_INVITATION, ACTIVE_NOT_RECRUITING, SUSPENDED; completed, terminated and withdrawn studies are reached by NCT lookup.",
     "Studies with no US location listed are left out (0 this refresh).",
-    "Out of WARWIKI scope and left out: 136 not urologic, 15 children only, 28 oncology, 4 stones and endourology, 2 infertility (judged on title and first two conditions; oncology-primary studies stay in only when the title names a functional or reconstructive topic, and are listed on WHITWIKI's GU Oncology Trial Finder).",
+    "Out of WARWIKI scope and left out: 136 not urologic, 28 oncology, 15 children only, 4 stones and endourology, 2 infertility (judged on title and first two conditions; oncology-primary studies stay in only when the title names a functional or reconstructive topic, and are listed on WHITWIKI's GU Oncology Trial Finder).",
     "Disease-setting tags come from registry wording and are not clinician review."
   ]
 }
