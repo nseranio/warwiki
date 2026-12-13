@@ -31,6 +31,21 @@ const MAX_CHUNK_CHARS = 3500;
 // Changing these changes the chunk text, so cached audio is regenerated.
 const CHUNK_RAMP = [350, 1200, MAX_CHUNK_CHARS];
 const API_ENDPOINT = '/api/tts';
+// A chunk that fails mid-article is requested again after these waits before
+// playback stops. A phone in the background or a brief network drop usually
+// recovers within this window.
+const RETRY_DELAYS_MS = [1500, 4000, 10000];
+
+// Network failures (no HTTP status) and gateway or server faults are worth
+// another try. Deliberate refusals (rate limit, budget pause, disabled) are not.
+export function isRetryableAudioError(err: any): boolean {
+  if (err?.name === 'AbortError') return false;
+  const status = err?.status;
+  if (typeof status !== 'number') return true;
+  return status === 408 || status === 500 || status === 502 || status === 504;
+}
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 // SHA-256 hex digest (SubtleCrypto — browser-only)
 async function sha256(text: string): Promise<string> {
@@ -295,7 +310,9 @@ async function fetchChunkAudio(text: string, signal: AbortSignal): Promise<Blob>
 
   if (!response.ok) {
     const payload = await response.json().catch(() => ({ error: `HTTP ${response.status}` }));
-    throw new Error(payload.error || `TTS request failed (${response.status})`);
+    const error = new Error(payload.error || `TTS request failed (${response.status})`) as Error & { status?: number };
+    error.status = response.status;
+    throw error;
   }
 
   const blob = await response.blob();
@@ -354,6 +371,11 @@ export default function ArticleListener(): React.ReactElement | null {
   const sectionMetaRef = useRef<SectionMeta[]>([]);
   const deviceSessionRef = useRef(0);
   const rateRef = useRef(rate);
+  // Chunk whose first failure hands over to the device voice (no retries).
+  const firstChunkRef = useRef(0);
+  // Chunk to restart from after a mid-article failure; null when nothing to resume.
+  const resumeIndexRef = useRef<number | null>(null);
+  const resumeRef = useRef<() => void>(() => undefined);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -407,6 +429,7 @@ export default function ArticleListener(): React.ReactElement | null {
     queueRef.current?.dispose();
     queueRef.current = null;
     currentIndexRef.current = 0;
+    resumeIndexRef.current = null;
   }, []);
 
   // Await chunk i's promise, create an object URL, cache it, return the URL.
@@ -415,7 +438,23 @@ export default function ArticleListener(): React.ReactElement | null {
     if (existing) return existing;
     const queue = queueRef.current;
     if (!queue) throw new DOMException('Playback stopped', 'AbortError');
-    const blob = await queue.get(i);
+    let blob: Blob;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        blob = await (attempt === 0 ? queue.get(i) : queue.retry(i));
+        break;
+      } catch (err) {
+        if (queue !== queueRef.current || cancelledRef.current) {
+          throw new DOMException('Playback stopped', 'AbortError');
+        }
+        // The opening chunk falls back to the device voice instead of retrying.
+        if (i === firstChunkRef.current || attempt >= RETRY_DELAYS_MS.length || !isRetryableAudioError(err)) throw err;
+        await wait(RETRY_DELAYS_MS[attempt]);
+        if (queue !== queueRef.current || cancelledRef.current) {
+          throw new DOMException('Playback stopped', 'AbortError');
+        }
+      }
+    }
     if (queue !== queueRef.current || cancelledRef.current) {
       throw new DOMException('Playback stopped', 'AbortError');
     }
@@ -448,8 +487,10 @@ export default function ArticleListener(): React.ReactElement | null {
       // If this chunk's audio isn't ready yet, show loading while we wait
       if (!chunkUrlsRef.current.has(i)) setState('loading');
 
-      // Generate the next chunk while this one loads and plays.
+      // Generate the next two chunks while this one loads and plays, so a
+      // short network gap or a backgrounded tab has audio in hand.
       if (i + 1 < queue.length) queue.prefetch(i + 1);
+      if (i + 2 < queue.length) queue.prefetch(i + 2);
 
       let url: string;
       try {
@@ -458,14 +499,15 @@ export default function ArticleListener(): React.ReactElement | null {
         // Handled centrally in startCloudPlayback's fallback path on chunk 0.
         // On chunks >0 (mid-article failure), surface as error.
         if (cancelledRef.current || queue !== queueRef.current || err?.name === 'AbortError') return;
-        if (i === 0) {
-          // startCloudPlayback's .catch handler owns fallback for chunk 0 —
-          // silently bail here so we don't double-set error state.
+        if (i === firstChunkRef.current) {
+          // startCloudPlayback's .catch handler owns fallback for the opening
+          // chunk — silently bail here so we don't double-set error state.
           return;
         }
+        // Keep the queue and the position so playback can pick up from here.
+        resumeIndexRef.current = i;
         setState('error');
         setErrorMsg(err?.message || 'Audio chunk failed');
-        disposeQueue();
         return;
       }
       if (cancelledRef.current || queue !== queueRef.current) return;
@@ -481,14 +523,32 @@ export default function ArticleListener(): React.ReactElement | null {
       };
       audio.onerror = () => {
         if (cancelledRef.current || queue !== queueRef.current) return;
+        resumeIndexRef.current = i;
         setState('error');
         setErrorMsg('Audio playback failed');
-        disposeQueue();
       };
+      resumeIndexRef.current = null;
       setState('playing');
+      // Lock-screen and headset controls, so the phone treats this as ongoing audio.
+      if (typeof navigator !== 'undefined' && 'mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: document.title, artist: 'WARWIKI' });
+          navigator.mediaSession.setActionHandler('play', () => {
+            audio.play().catch(() => undefined);
+            setState('playing');
+          });
+          navigator.mediaSession.setActionHandler('pause', () => {
+            audio.pause();
+            setState('paused');
+          });
+        } catch {
+          /* media session unavailable */
+        }
+      }
       audio.play().catch((err) => {
         if (cancelledRef.current || queue !== queueRef.current) return;
         // If autoplay is rejected, surface a friendly error and stop.
+        resumeIndexRef.current = i;
         setState('error');
         setErrorMsg(
           err?.message?.includes('user') || err?.name === 'NotAllowedError'
@@ -499,6 +559,34 @@ export default function ArticleListener(): React.ReactElement | null {
     },
     [rate, disposeQueue, getChunkUrl],
   );
+
+  // Restart from the chunk that failed, keeping everything already loaded.
+  const resumeAfterError = useCallback(() => {
+    const i = resumeIndexRef.current;
+    const queue = queueRef.current;
+    if (i === null || !queue || cancelledRef.current) return;
+    resumeIndexRef.current = null;
+    firstChunkRef.current = -1;
+    setErrorMsg('');
+    queue.retry(i).catch(() => undefined);
+    playIndex(i);
+  }, [playIndex]);
+  resumeRef.current = resumeAfterError;
+
+  // Pick playback back up on its own when the page returns to the front or
+  // the connection comes back.
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onReturn = () => {
+      if (document.visibilityState === 'visible' && navigator.onLine !== false) resumeRef.current();
+    };
+    document.addEventListener('visibilitychange', onReturn);
+    window.addEventListener('online', onReturn);
+    return () => {
+      document.removeEventListener('visibilitychange', onReturn);
+      window.removeEventListener('online', onReturn);
+    };
+  }, []);
 
   const startCloudPlayback = useCallback(
     (plan: { chunks: string[]; meta: SectionMeta[]; rawText: string }, startIndex = 0) => {
@@ -522,6 +610,7 @@ export default function ArticleListener(): React.ReactElement | null {
       // Only the first-chunk promise can trigger the fallback. Later chunks
       // can still recover via error-bar surfacing inside playIndex.
       const fallbackChunkIndex = startIndex;
+      firstChunkRef.current = startIndex;
       queue.get(fallbackChunkIndex).catch(() => {
         if (cancelledRef.current || queue !== queueRef.current) return;
         if (typeof window !== 'undefined' && window.speechSynthesis) {
@@ -748,9 +837,15 @@ export default function ArticleListener(): React.ReactElement | null {
       {isError && (
         <div className={styles.errorBar} role="alert">
           <span>{errorMsg || 'TTS error'}</span>
+          {resumeIndexRef.current !== null && (
+            <button type="button" onClick={resumeAfterError} className={styles.controlButton}>
+              Resume
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
+              disposeQueue();
               setState('idle');
               setErrorMsg('');
             }}

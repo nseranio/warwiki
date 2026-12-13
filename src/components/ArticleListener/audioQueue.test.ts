@@ -41,4 +41,18 @@ describe('on-demand audio generation', () => {
     await expect(queue.get(1)).rejects.toThrow('generation failed');
     expect(load).toHaveBeenCalledTimes(1);
   });
+
+  it('requests a failed chunk again on retry and keeps the new result', async () => {
+    let calls = 0;
+    const load = vi.fn(async () => {
+      calls++;
+      if (calls === 1) throw new Error('network dropped');
+      return new Blob(['audio']);
+    });
+    const queue = new AudioQueue(['intro', 'technique'], load);
+    await expect(queue.get(1)).rejects.toThrow('network dropped');
+    await expect(queue.retry(1)).resolves.toBeInstanceOf(Blob);
+    await queue.get(1);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
 });

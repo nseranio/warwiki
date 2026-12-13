@@ -1,6 +1,6 @@
 /**
  * Audio is generated only as playback approaches a chunk (the current one plus
- * one prefetched), never for the whole article.
+ * two prefetched), never for the whole article.
  */
 export class AudioQueue {
   readonly length: number;
@@ -28,6 +28,12 @@ export class AudioQueue {
   /** Start generating a chunk without waiting for it; failures surface on a later get(). */
   prefetch(index: number): void {
     this.get(index).catch(() => undefined);
+  }
+
+  /** Forget a failed chunk and request it again. */
+  retry(index: number): Promise<Blob> {
+    this.requests.delete(index);
+    return this.get(index);
   }
 
   dispose(): void {

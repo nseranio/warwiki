@@ -1,6 +1,6 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import ArticleListener, { chunkText, spokenRec } from './index';
+import ArticleListener, { chunkText, isRetryableAudioError, spokenRec } from './index';
 
 describe('default device audio', () => {
   beforeEach(() => {
@@ -100,5 +100,16 @@ describe('chunk ramp', () => {
     expect(joined).toContain('0.001');
     expect(joined).toContain('§6.7.15');
     expect(joined).not.toMatch(/\d\. \d/);
+  });
+});
+
+describe('which audio failures are tried again', () => {
+  it('retries network drops and server faults, not refusals or Stop', () => {
+    expect(isRetryableAudioError(new TypeError('Load failed'))).toBe(true);
+    expect(isRetryableAudioError({ status: 502 })).toBe(true);
+    expect(isRetryableAudioError({ status: 504 })).toBe(true);
+    expect(isRetryableAudioError({ status: 429 })).toBe(false);
+    expect(isRetryableAudioError({ status: 503 })).toBe(false);
+    expect(isRetryableAudioError(new DOMException('Stopped', 'AbortError'))).toBe(false);
   });
 });
