@@ -35,7 +35,7 @@ export default function ClinicalFigure({figure, alt, className, ...imageProps}: 
       </button>
       <span className={styles.caption}>
         <span id={titleId} className={styles.title}>{figure.title}</span>
-        <span className={styles.status}>Original schematic · v{figure.version} · Clinical review pending</span>
+        <span className={styles.status}>{figure.artCredit ? 'Adapted illustration' : 'Original schematic'} · v{figure.version} · Clinical review pending</span>
         <button type="button" className={styles.textButton} aria-expanded={expanded} aria-controls={detailsId} onClick={() => setExpanded(value => !value)}>
           {expanded ? 'Hide' : 'Read'} description, sources and limits
         </button>
@@ -49,7 +49,7 @@ export default function ClinicalFigure({figure, alt, className, ...imageProps}: 
           const source = figureSources[sourceId];
           return <span className={styles.source} key={sourceId}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a> — {source.version}. Access: {source.access}. {source.checkScope}</span>;
         })}
-        <span className={styles.paragraph}>{figure.author}. {figure.license}</span>
+        <span className={styles.paragraph}>{figure.author}. {figure.artCredit ? `${figure.artCredit} ` : ''}{figure.license}</span>
         <a href={imageProps.src} target="_blank" rel="noopener noreferrer">Open original SVG with embedded source record ↗</a>
       </span>
       {open && typeof document !== 'undefined' && createPortal(

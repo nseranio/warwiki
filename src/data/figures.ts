@@ -1,6 +1,6 @@
 import registry from './figures.json';
 
-export type ClinicalFigureRecord = (typeof registry.figures)[keyof typeof registry.figures];
+export type ClinicalFigureRecord = (typeof registry.figures)[keyof typeof registry.figures] & {artCredit?: string};
 export type FigureSource = (typeof registry.sources)[keyof typeof registry.sources];
 export const figures: Record<string, ClinicalFigureRecord> = registry.figures;
 export const figureSources: Record<string, FigureSource> = registry.sources;
