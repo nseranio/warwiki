@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "version": "20261216T202643Z",
+  "version": "20261217T172125Z",
   "queryVersion": "2026-11-18.w2",
   "source": {
     "name": "ClinicalTrials.gov API v2",
     "api": "https://clinicaltrials.gov/api/v2",
     "apiVersion": "2.0.5",
-    "dataTimestamp": "2026-12-16T10:00:05"
+    "dataTimestamp": "2026-12-17T10:00:07"
   },
-  "startedAt": "2026-12-16T20:26:43.957Z",
-  "refreshedAt": "2026-12-16T20:26:45.588Z",
+  "startedAt": "2026-12-17T17:21:25.624Z",
+  "refreshedAt": "2026-12-17T17:21:28.438Z",
   "staleAfterHours": 48,
   "pools": {
     "continence": {
       "file": "pools/continence.json",
-      "studies": 130,
-      "sites": 484,
+      "studies": 129,
+      "sites": 483,
       "queries": [
         {
           "id": "continence",
-          "totalCount": 140,
-          "retrieved": 140
+          "totalCount": 139,
+          "retrieved": 139
         }
       ]
     },
@@ -50,13 +50,13 @@
     },
     "pain": {
       "file": "pools/pain.json",
-      "studies": 40,
-      "sites": 76,
+      "studies": 39,
+      "sites": 75,
       "queries": [
         {
           "id": "pain",
-          "totalCount": 47,
-          "retrieved": 47
+          "totalCount": 46,
+          "retrieved": 46
         }
       ]
     },
@@ -67,8 +67,8 @@
       "queries": [
         {
           "id": "bph",
-          "totalCount": 169,
-          "retrieved": 169
+          "totalCount": 168,
+          "retrieved": 168
         }
       ]
     },
@@ -86,13 +86,13 @@
     },
     "sexual": {
       "file": "pools/sexual.json",
-      "studies": 65,
-      "sites": 124,
+      "studies": 66,
+      "sites": 125,
       "queries": [
         {
           "id": "sexual",
-          "totalCount": 91,
-          "retrieved": 91
+          "totalCount": 92,
+          "retrieved": 92
         }
       ]
     },
@@ -294,7 +294,7 @@
     "United States locations only; non-US sites are counted but not listed.",
     "Studies whose overall status is RECRUITING, NOT_YET_RECRUITING, ENROLLING_BY_INVITATION, ACTIVE_NOT_RECRUITING, SUSPENDED; completed, terminated and withdrawn studies are reached by NCT lookup.",
     "Studies with no US location listed are left out (0 this refresh).",
-    "Out of WARWIKI scope and left out: 136 not urologic, 15 children only, 28 oncology, 4 stones and endourology, 2 infertility (judged on title and first two conditions; oncology-primary studies stay in only when the title names a functional or reconstructive topic, and are listed on WHITWIKI's GU Oncology Trial Finder).",
+    "Out of WARWIKI scope and left out: 136 not urologic, 28 oncology, 15 children only, 4 stones and endourology, 2 infertility (judged on title and first two conditions; oncology-primary studies stay in only when the title names a functional or reconstructive topic, and are listed on WHITWIKI's GU Oncology Trial Finder).",
     "Disease-setting tags come from registry wording and are not clinician review."
   ]
 }
