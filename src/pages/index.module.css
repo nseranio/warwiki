@@ -49,28 +49,79 @@
 }
 
 /* ═══════════════════════════════════════════════════════════
-   Trailer
+   Textbook
    ═══════════════════════════════════════════════════════════ */
 
-/* The hero already ends in 5rem of padding; pull the trailer up so the
+/* The hero already ends in 5rem of padding; pull the band up so the
    gap below the hero stats matches the gap above Browse the reference. */
-.homeSection.trailerSection {
+.homeSection.textbookSection {
   padding-top: 0;
   margin-top: -1.5rem;
 }
 
-.trailerVideo {
-  display: block;
-  width: 60%;
-  margin: 0 auto;
-  aspect-ratio: 16 / 9;
+.textbookBand {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  padding: 3rem 4rem;
   border-radius: 14px;
+  background: #F3F6FA;
   border: 1px solid var(--warwiki-border, #DDE3ED);
-  background: #0B1220;
-  box-shadow: 0 1px 3px rgba(18, 55, 105, 0.07);
 }
 
-[data-theme='dark'] .trailerVideo { border-color: #1F2C42; }
+.textbookCover {
+  flex: none;
+  width: 240px;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(18, 32, 47, 0.28), 0 2px 6px rgba(18, 32, 47, 0.2);
+}
+
+.textbookBody { display: flex; flex-direction: column; gap: 1.1rem; flex: 1; min-width: 0; }
+.textbookKicker { margin: 0; font-size: 0.95rem; font-weight: 600; color: #185FA5; }
+.textbookTitle { margin: 0; font-size: 2.6rem; line-height: 1.05; font-weight: 800; color: #12202F; }
+.textbookLead { margin: 0; font-size: 1.1rem; line-height: 1.55; color: #3A4A5C; max-width: 40rem; }
+
+.textbookLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  max-width: 45rem;
+  margin-top: 0.4rem;
+}
+
+.textbookLink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 10px;
+  background: #fff;
+  color: #12202F;
+  border: 1px solid #C9D6E4;
+  text-decoration: none;
+}
+.textbookLink:hover { color: #0F3A67; border-color: #185FA5; text-decoration: none; }
+.textbookLinkPrimary { background: #185FA5; color: #fff; border-color: #185FA5; }
+.textbookLinkPrimary:hover { background: #0F3A67; color: #fff; }
+.textbookLinkTitle { font-size: 1.1rem; font-weight: 700; }
+.textbookLinkNote { font-size: 0.875rem; color: #55667A; }
+.textbookLinkPrimary .textbookLinkNote { color: #D6E6F7; }
+
+[data-theme='dark'] .textbookBand { background: #111A2B; border-color: #1F2C42; }
+[data-theme='dark'] .textbookTitle { color: #E6EDF7; }
+[data-theme='dark'] .textbookLead { color: #B4C2D4; }
+[data-theme='dark'] .textbookLink { background: #0B1220; color: #E6EDF7; border-color: #2A3A54; }
+[data-theme='dark'] .textbookLinkNote { color: #93A4BA; }
+[data-theme='dark'] .textbookLinkPrimary { background: #185FA5; border-color: #185FA5; }
+[data-theme='dark'] .textbookLinkPrimary .textbookLinkNote { color: #D6E6F7; }
+
+@media screen and (max-width: 996px) {
+  .textbookBand { flex-direction: column; align-items: stretch; gap: 1.5rem; padding: 2rem 1.5rem; }
+  .textbookCover { width: 150px; align-self: center; }
+  .textbookTitle { font-size: 1.9rem; }
+  .textbookLinks { grid-template-columns: 1fr; }
+}
 
 @media screen and (max-width: 996px) {
   .heroBanner { padding: 7rem 1.5rem 4rem; }
@@ -629,7 +680,6 @@
   .homeSectionHeader { flex-direction: column; gap: 0.25rem; }
   .sectionGrid,
   .recentGrid { grid-template-columns: 1fr; }
-  .trailerVideo { width: 100%; }
 }
 
 [data-theme='dark'] .heroBanner p.heroTagline {

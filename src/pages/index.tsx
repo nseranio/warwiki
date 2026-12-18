@@ -134,23 +134,49 @@ const SECTION_CARDS: SectionCard[] = [
   },
 ];
 
-// The trailer is hosted on Cloudflare R2 rather than YouTube: YouTube
-// age-restricts it (operative footage), and age-restricted videos cannot be
-// embedded. Click-to-play only, with a title-card poster.
-const TRAILER_SRC = 'https://pub-e681f0116a054b8ebfef29999e1d0a8b.r2.dev/video/warwiki-trailer.mp4';
+// The free textbook: WARWIKI condensed into chapters. The files live in
+// static/textbook/; "Read online" opens the PDF in the browser.
+const TEXTBOOK = {
+  pdf: '/textbook/warwiki-living-textbook.pdf',
+  epub: '/textbook/warwiki-living-textbook.epub',
+  pages: '915',
+};
 
-function HomepageTrailer() {
+function HomepageTextbook() {
   return (
-    <section className={clsx(styles.homeSection, styles.trailerSection)} aria-label="WARWIKI trailer">
-      <video
-        className={styles.trailerVideo}
-        src={TRAILER_SRC}
-        poster="/img/home/trailer-poster.jpg"
-        controls
-        preload="none"
-        playsInline
-        aria-label="WARWIKI trailer"
-      />
+    <section className={clsx(styles.homeSection, styles.textbookSection)} aria-labelledby="textbook-heading">
+      <div className={styles.textbookBand}>
+        <img
+          className={styles.textbookCover}
+          src="/img/home/textbook-cover.jpg"
+          alt="Cover of WARWIKI: A Living Textbook of Functional Reconstructive Urology"
+          width={300}
+          height={480}
+          loading="lazy"
+        />
+        <div className={styles.textbookBody}>
+          <p className={styles.textbookKicker}>New and free</p>
+          <Heading as="h2" id="textbook-heading" className={styles.textbookTitle}>The WARWIKI textbook</Heading>
+          <p className={styles.textbookLead}>
+            A Living Textbook of Functional Reconstructive Urology. 46 chapters in ten parts, written from these pages
+            and keeping their references. Free to read and download.
+          </p>
+          <div className={styles.textbookLinks}>
+            <a className={clsx(styles.textbookLink, styles.textbookLinkPrimary)} href={TEXTBOOK.pdf} target="_blank" rel="noopener">
+              <span className={styles.textbookLinkTitle}>Read online</span>
+              <span className={styles.textbookLinkNote}>Opens in your browser</span>
+            </a>
+            <a className={styles.textbookLink} href={TEXTBOOK.pdf} download>
+              <span className={styles.textbookLinkTitle}>PDF</span>
+              <span className={styles.textbookLinkNote}>{TEXTBOOK.pages} pages, for print or a tablet</span>
+            </a>
+            <a className={styles.textbookLink} href={TEXTBOOK.epub} download>
+              <span className={styles.textbookLinkTitle}>EPUB</span>
+              <span className={styles.textbookLinkNote}>Apple Books, Kobo and most readers</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -280,7 +306,7 @@ export default function Home(): ReactNode {
       description="The functional reconstructive urology wiki.">
       <main className={styles.homepageRoot}>
         <HomepageHeader />
-        <HomepageTrailer />
+        <HomepageTextbook />
         <HomepageSections />
         <HomepageRecent />
         <HomepageSocialFooter />
