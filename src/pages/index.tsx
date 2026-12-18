@@ -141,7 +141,7 @@ const TEXTBOOK = {
   read: '/textbook/read/',
   pdf: '/textbook/warwiki-living-textbook.pdf',
   epub: '/textbook/warwiki-living-textbook.epub',
-  pages: '915',
+  pages: '938',
 };
 
 function HomepageTextbook() {
