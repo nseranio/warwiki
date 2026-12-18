@@ -62,8 +62,10 @@
 .textbookBand {
   display: flex;
   align-items: center;
-  gap: 4rem;
-  padding: 3rem 4rem;
+  gap: 2.5rem;
+  padding: 2rem 2.5rem;
+  max-width: 56rem;
+  margin: 0 auto;
   border-radius: 14px;
   background: #F3F6FA;
   border: 1px solid var(--warwiki-border, #DDE3ED);
@@ -71,30 +73,30 @@
 
 .textbookCover {
   flex: none;
-  width: 240px;
+  width: 160px;
   height: auto;
   border-radius: 4px;
   box-shadow: 0 18px 40px rgba(18, 32, 47, 0.28), 0 2px 6px rgba(18, 32, 47, 0.2);
 }
 
-.textbookBody { display: flex; flex-direction: column; gap: 1.1rem; flex: 1; min-width: 0; }
-.textbookKicker { margin: 0; font-size: 0.95rem; font-weight: 600; color: #185FA5; }
-.textbookTitle { margin: 0; font-size: 2.6rem; line-height: 1.05; font-weight: 800; color: #12202F; }
-.textbookLead { margin: 0; font-size: 1.1rem; line-height: 1.55; color: #3A4A5C; max-width: 40rem; }
+.textbookBody { display: flex; flex-direction: column; gap: 0.7rem; flex: 1; min-width: 0; }
+.textbookKicker { margin: 0; font-size: 0.85rem; font-weight: 600; color: #185FA5; }
+.textbookTitle { margin: 0; font-size: 1.75rem; line-height: 1.1; font-weight: 800; color: #12202F; }
+.textbookLead { margin: 0; font-size: 0.95rem; line-height: 1.5; color: #3A4A5C; max-width: 40rem; }
 
 .textbookLinks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.6rem;
   max-width: 45rem;
-  margin-top: 0.4rem;
+  margin-top: 0.2rem;
 }
 
 .textbookLink {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 1.1rem 1.25rem;
+  gap: 0.15rem;
+  padding: 0.7rem 0.9rem;
   border-radius: 10px;
   background: #fff;
   color: #12202F;
@@ -104,8 +106,8 @@
 .textbookLink:hover { color: #0F3A67; border-color: #185FA5; text-decoration: none; }
 .textbookLinkPrimary { background: #185FA5; color: #fff; border-color: #185FA5; }
 .textbookLinkPrimary:hover { background: #0F3A67; color: #fff; }
-.textbookLinkTitle { font-size: 1.1rem; font-weight: 700; }
-.textbookLinkNote { font-size: 0.875rem; color: #55667A; }
+.textbookLinkTitle { font-size: 0.95rem; font-weight: 700; }
+.textbookLinkNote { font-size: 0.8rem; color: #55667A; }
 .textbookLinkPrimary .textbookLinkNote { color: #D6E6F7; }
 
 [data-theme='dark'] .textbookBand { background: #111A2B; border-color: #1F2C42; }
@@ -117,9 +119,9 @@
 [data-theme='dark'] .textbookLinkPrimary .textbookLinkNote { color: #D6E6F7; }
 
 @media screen and (max-width: 996px) {
-  .textbookBand { flex-direction: column; align-items: stretch; gap: 1.5rem; padding: 2rem 1.5rem; }
-  .textbookCover { width: 150px; align-self: center; }
-  .textbookTitle { font-size: 1.9rem; }
+  .textbookBand { flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.25rem 1.1rem; }
+  .textbookCover { width: 105px; align-self: center; }
+  .textbookTitle { font-size: 1.45rem; }
   .textbookLinks { grid-template-columns: 1fr; }
 }
 
