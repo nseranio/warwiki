@@ -135,8 +135,10 @@ const SECTION_CARDS: SectionCard[] = [
 ];
 
 // The free textbook: WARWIKI condensed into chapters. The files live in
-// static/textbook/; "Read online" opens the PDF in the browser.
+// static/textbook/; "Read online" opens the web version in static/textbook/read/
+// (built by build/web.sh in the textbook folder).
 const TEXTBOOK = {
+  read: '/textbook/read/',
   pdf: '/textbook/warwiki-living-textbook.pdf',
   epub: '/textbook/warwiki-living-textbook.epub',
   pages: '915',
@@ -162,9 +164,9 @@ function HomepageTextbook() {
             and keeping their references. Free to read and download.
           </p>
           <div className={styles.textbookLinks}>
-            <a className={clsx(styles.textbookLink, styles.textbookLinkPrimary)} href={TEXTBOOK.pdf} target="_blank" rel="noopener">
+            <a className={clsx(styles.textbookLink, styles.textbookLinkPrimary)} href={TEXTBOOK.read}>
               <span className={styles.textbookLinkTitle}>Read online</span>
-              <span className={styles.textbookLinkNote}>Opens in your browser</span>
+              <span className={styles.textbookLinkNote}>Chapters, contents and search</span>
             </a>
             <a className={styles.textbookLink} href={TEXTBOOK.pdf} download>
               <span className={styles.textbookLinkTitle}>PDF</span>
