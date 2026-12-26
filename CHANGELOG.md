@@ -6,6 +6,12 @@ For commit-level detail run `git log --oneline`.
 
 ---
 
+## December 26, 2026 — Bulkamid and Optilume studies
+
+- Urethral Bulking Agents and Bulkamid: 2026 PAHG meta-analysis (44 cohorts, 5,423 women); Urethral Bulking Agents: single-center study of retention after PAHG (52 of 251 analyzed).
+- Drug-Coated Balloon Therapy: 2026 Optilume meta-analysis by follow-up interval, beside the ROBUST I and III fixed time points. Its DOI was not registered on December 25, so the reference links PubMed.
+- Claim gate: all new claims checked against the abstracts; the retention claim twice.
+
 ## November 26, 2026 — Pessary placement steps (ring with support, Gellhorn)
 
 - Owner supplied the four CooperSurgical Milex documents (fitting kit IFU, reference guide, ring folding IFU, Gellhorn IFU) and asked for specific placement guidance for the ring with support and the Gellhorn.
