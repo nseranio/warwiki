@@ -1,4 +1,5 @@
 import {decisionById, primaryReport, trials} from '../data/clinical-evidence';
+import {armValues} from './armValues';
 import {effectText, ResultStatus, reportYear, TrialName} from './EvidenceBits';
 
 export default function TrialComparison({decision, lane, report}: {decision: string; lane?: string; report?: string}) {
@@ -9,7 +10,7 @@ export default function TrialComparison({decision, lane, report}: {decision: str
     {rows.map(trial => {
       const selected = trial.reports.find(item => item.id === report || item.kind === report) ?? primaryReport(trial);
       const endpoint = selected.results.find(item => item.role === 'primary');
-      const values = endpoint?.values ? Object.values(endpoint.values).join(' vs ') : endpoint?.note;
+      const values = endpoint?.values ? armValues(trial, endpoint.values) : endpoint?.note;
       const effect = endpoint ? effectText(endpoint) : '—';
       return <tr key={trial.id}>
         <th scope="row"><TrialName trial={trial} /><span className="wk-ev-compare-year">{selected.published.slice(0, 4)}</span></th>
