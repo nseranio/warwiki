@@ -211,7 +211,7 @@ export default function EvidenceExplorer() {
       </div>
     </div>
 
-    <div className={`${styles.frame} ${narrow && detail ? styles.showPane : ''}`} ref={frameRef}>
+    <div className={`${styles.frame} ${narrow && detail && selected ? styles.showPane : ''}`} ref={frameRef}>
       <div className={styles.list} ref={listRef} role="listbox" aria-label="Trials">
         <p className={styles.count} role="status" aria-live="polite">{shown.length} {shown.length === 1 ? 'trial' : 'trials'} · {sortNote}</p>
         <Rows items={shown} selected={selected} onChoose={choose} timeline={timeline} newest={newest} approvals={approvals} />
